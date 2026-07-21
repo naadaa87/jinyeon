@@ -15,6 +15,9 @@
     p { color:#6F7378; font-size:15.5px; line-height:1.7; margin:0 0 30px; }
     a { display:inline-block; background:#5B2633; color:#fff; text-decoration:none; padding:14px 28px; border-radius:8px; font-weight:600; font-size:15px; }
     a:hover { background:#4B1F2A; }
+    .links { margin-top:30px; display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:center; }
+    .links a { background:none; color:#6F7378; padding:0; font-weight:500; font-size:14.5px; border-bottom:1px solid #E7E2DB; border-radius:0; }
+    .links a:hover { background:none; color:#5B2633; border-color:#5B2633; }
   </style>
 </head>
 <body>
@@ -26,6 +29,14 @@
     <h1>찾으시는 페이지가 없습니다</h1>
     <p>주소가 바뀌었거나 잘못 입력된 것 같습니다.<br />첫 화면에서 다시 시작해 주세요.</p>
     <a href="/">진연 홈으로 돌아가기</a>
+    <nav class="links" aria-label="주요 페이지">
+      <a href="/about.html">진연 소개</a>
+      <a href="/verify.html">검증 기준</a>
+      <a href="/programs.html">프로그램</a>
+      <a href="/process.html">참여 방법</a>
+      <a href="/faq.html">자주 묻는 질문</a>
+      <a href="/apply.html">참가 신청</a>
+    </nav>
   </div>
 </body>
 </html>

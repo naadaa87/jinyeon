@@ -45,6 +45,31 @@
     revealTargets.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  // FAQ 아코디언은 한 번에 하나만 열리도록
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function (item) {
+    item.addEventListener('toggle', function () {
+      if (!item.open) return;
+      faqItems.forEach(function (other) {
+        if (other !== item && other.parentElement === item.parentElement) {
+          other.open = false;
+        }
+      });
+    });
+  });
+
+  // 다른 페이지에서 넘어온 앵커는 고정 헤더 높이만큼 내려서 보정
+  var adjustAnchor = function () {
+    if (!location.hash) return;
+    var target = document.querySelector(location.hash);
+    if (!target) return;
+    window.setTimeout(function () {
+      var top = target.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: top, behavior: 'auto' });
+    }, 60);
+  };
+  window.addEventListener('load', adjustAnchor);
+
   // 신청 폼 · 카카오 채널 링크가 아직 연결되지 않은 경우 안내
   document.querySelectorAll('[data-placeholder]').forEach(function (el) {
     el.addEventListener('click', function (e) {

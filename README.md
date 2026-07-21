@@ -16,7 +16,7 @@
 ├── terms.html      # 이용약관 (초안 — 오픈 전 법률 검토 필요)
 ├── privacy.html    # 개인정보처리방침 (초안 — 오픈 전 전문가 검토 필요)
 ├── 404.html        # 잘못된 주소 접속 시 표시되는 페이지
-├── favicon.svg     # 브라우저 탭 아이콘 (두 개의 열린 고리 심볼)
+├── favicon.png     # 브라우저 탭 아이콘 (한옥·달 심볼)
 ├── robots.txt
 ├── sitemap.xml     # 검색엔진용 (도메인 확정 후 주소 교체 필요)
 ├── css/style.css   # 브랜드 컬러·서체 토큰 포함 스타일시트 (전 페이지 공용)
@@ -96,9 +96,23 @@ sed -i 's/상호 ○○○○/상호 진연/g' *.html
 
 ## 브랜드 규칙 요약
 
-- 메인 컬러: 딥 버건디 `#5B2633` / 배경: 웜 아이보리 `#F5F0E8` / 본문: 차콜 `#25272A`
-- 골드 `#B79A6A`는 심볼과 프리미엄 라인에만 제한적으로 사용
-- 제목은 Noto Serif KR, 본문은 Pretendard, 영문 표기는 Cormorant Garamond
+브랜드 무드보드의 컬러 팔레트를 CSS 변수로 그대로 옮겨 두었습니다. (`css/style.css` 최상단)
+
+| 토큰 | 값 | 쓰임 |
+|---|---|---|
+| Cream | `#F7F5F0` | 기본 배경 |
+| Sand Beige | `#E4DACE` | 보조 배경, 태그 |
+| Oat | `#DBCDBD` | 구분선 |
+| Warm Taupe | `#B7A898` | 캡션, 장식 |
+| Light Sage | `#C5D1BE` | 부드러운 포인트 |
+| Muted Cocoa | `#8D7869` | 브랜드 액센트, 아이콘 |
+| Champagne Gold | `#E7D3B0` | 프리미엄 포인트 (준비 중 카드 등) |
+
+버튼과 링크에는 대비 확보를 위해 코코아를 한 단계 어둡게 한 `#6B5A4E`를 씁니다.
+색을 바꾸실 때는 각 HTML이 아니라 `css/style.css`의 `:root` 변수만 고치면 전 페이지에 반영됩니다.
+
+- 서체: 한글은 Pretendard(대체 Noto Sans KR), 영문 강조는 Cormorant Garamond / Playfair Display
+- 심볼: 달과 한옥 정자, 물결 (`img/mark.png` 잉크 / `mark-light.png` 크림 / `mark-cocoa.png` 워터마크)
 - "성혼 보장", "상위 1%", "무조건 매칭" 같은 표현은 사용하지 않음
 - 결혼중개 서비스로 오인될 수 있는 문구·이미지(웨딩, 반지 등)는 사용하지 않음
 
